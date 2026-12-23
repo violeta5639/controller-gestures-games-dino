@@ -24,26 +24,26 @@ if not cap.isOpened():
 detector = DetectorMano(MAX_MANOS, CONF_DETECCION, CONF_SEGUIMIENTO)
 
 
-#### 4. PROCESAMOS CADA FRAME
+#procesamos por frame
 while True:
     ok, frame = cap.read()
     if not ok:
         break
 
-    # Efecto espejo si viene de la webcam
+    #efecto espejo por si viene de la webcam
     if source.isdigit():
         frame = cv2.flip(frame, 1)
 
-    # Copia de la imagen para dibujar encima
+    #copia de la imagen para dibujar encima
     canvas = frame.copy()
 
-    # 4.1 DETECTAMOS LOS 21 PUNTOS DE LA MANO
+    #detectamos los 21 puntos de la mano
     canvas, landmarks = detector.procesar(canvas, dibujar=True)
 
-    # 4.2 DIBUJAMOS INFORMACION EN PANTALLA
+    #dibujamos los puntos en pantalla
     draw_hud(canvas, landmarks is not None)
 
-    # 4.3 MOSTRAMOS IMAGEN
+    #mostramos imagen
     cv2.imshow(WINDOW_NAME, canvas)
     key = cv2.waitKey(30) & 0xFF
     if key == KEY_ESC:
@@ -52,6 +52,6 @@ while True:
         cv2.waitKey(0)
 
 
-#### 5. LIBERAMOS RECURSOS
+#liberamos recursos
 cap.release()
 cv2.destroyAllWindows()
