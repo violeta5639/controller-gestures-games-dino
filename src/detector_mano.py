@@ -43,7 +43,7 @@ class DetectorMano:
         self.landmarker = HandLandmarker.create_from_options(options)
         self.timestamp_ms = 0
 
-    #recibe un frame BGR de OpenCV y devuelve (frame, landmarks) array 21 x 2 float32 en píxeles, o None si no hay mano
+    #recibe un frame BGR de OpenCV y devuelve (frame, landmarks) array de 21x2 en pixeles, o None si no hay mano
     def procesar(self, frame, dibujar=True):
         rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
         mp_image = mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb)
@@ -65,8 +65,8 @@ class DetectorMano:
             for a, b in HAND_CONNECTIONS:
                 p1 = (int(landmarks[a, 0]), int(landmarks[a, 1]))
                 p2 = (int(landmarks[b, 0]), int(landmarks[b, 1]))
-                cv2.line(frame, p1, p2, (0, 255, 0), 2, cv2.LINE_AA)
+                cv2.line(frame, p1, p2, (204, 80, 165), 2, cv2.LINE_AA)
             for x, y in landmarks:
-                cv2.circle(frame, (int(x), int(y)), 4, (0, 0, 255), cv2.FILLED)
+                cv2.circle(frame, (int(x), int(y)), 4, (209, 3, 255), cv2.FILLED)
 
         return frame, landmarks

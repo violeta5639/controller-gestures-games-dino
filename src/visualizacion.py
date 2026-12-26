@@ -12,7 +12,7 @@ def put_lines(img, lines, origin=(10, 25), step=25, color=COLOR_OK):
 
 #dibuja el estado actual de la detección y la ayuda de teclas
 def draw_hud(canvas, mano_detectada, gesto=None, accion=None):
-    put_lines(canvas, ["Espacio para pausar - Escape para salir"], origin=(10, 25), color=COLOR_OK)
+    put_lines(canvas, ["P para pausar - Escape para salir"], origin=(10, 25), color=COLOR_OK)
 
     if mano_detectada:
         lineas = ["Mano detectada"]
